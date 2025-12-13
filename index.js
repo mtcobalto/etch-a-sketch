@@ -4,7 +4,9 @@ const rainbowButton = document.getElementById("rainbow");
 const singleColorButton= document.getElementById("single-color");
 const progDarkButton = document.getElementById("prog-dark");
 const clearButton = document.getElementById("clear-btn");
+const colorPicker=document.getElementById("colorPicker");
 let currentlyDrawing = true;
+let singleColor=true;
 let rainbowMode=false;
 let progressiveDarkening=false;
 let coloringColor="black";
@@ -19,23 +21,36 @@ sizeButton.addEventListener("click",function(){
 });
 
 rainbowButton.addEventListener("click",function(){
-    rainbowMode=true;
 
+    singleColorButton.classList.toggle('active');
+    rainbowMode=!rainbowMode;
+    this.classList.toggle('active');
 });
 
 singleColorButton.addEventListener("click",function(){
+    if(rainbowMode){
+        rainbowButton.classList.toggle('active');
+        this.classList.toggle('active');
+    }
     rainbowMode=false;
-    coloringColor="black";
 
 });
 
 progDarkButton.addEventListener("click",function(){
     progressiveDarkening=!progressiveDarkening;
+    this.classList.toggle('active');
+
 });
 
 clearButton.addEventListener("click",function(){
     createGrid(container.childElementCount);
 });
+
+colorPicker.addEventListener("input",function(){
+    const selectedColor = this.value; 
+    coloringColor=selectedColor;
+
+})
 
 function createGrid(size){
     while (container.firstChild) {
@@ -79,23 +94,23 @@ container.addEventListener("click",function(){
         
         });
 
+        const backOpacity = computedStyle.getPropertyValue("opacity");
         if (currentlyDrawing){
             element.addEventListener("mouseleave",function(){
                 element.style.backgroundColor=coloringColor;
                 if(progressiveDarkening){
                     element.style.opacity=initialOpacity;
                     initialOpacity+=0.1;
+                }
+                else{
+                    element.style.opacity=1;
                 };                
             });
         }
         else{
             element.addEventListener("mouseleave",function(){
                 element.style.backgroundColor=backgroundColor;
-                const backOpacity = computedStyle.getPropertyValue("opacity");
                 element.style.opacity=backOpacity;
-
-                
-
             });
         }
     });    
@@ -110,42 +125,3 @@ function generateRandomColor() {
 createGrid(16);
 
 
-/*ontainer.addEventListener("click",function(){
-    currentlyDrawing=!currentlyDrawing;
-    const boxes = document.querySelectorAll(".box");
-    boxes.forEach( element=>{
-        let initialOpacity=0.1;
-        const computedStyle = window.getComputedStyle(element);
-        const backgroundColor = computedStyle.getPropertyValue('background-color');
-        const backOpacity = computedStyle.getPropertyPriority("opacity");
-        element.addEventListener("mouseenter",function (){
-            if(rainbowMode){
-                coloringColor=generateRandomColor();    
-            };
-            if (progressiveDarkening){
-                element.style.opacity=initialOpacity;
-                initialOpacity+=0.1;
-            };
-            element.style.backgroundColor=coloringColor;
-        
-        });
-
-        if (currentlyDrawing){
-            element.addEventListener("mouseleave",function(){
-                element.style.backgroundColor=coloringColor;
-                element.style.opacity=initialOpacity;   
-            });
-        }
-        else{
-            element.addEventListener("mouseleave",function(){
-                element.style.backgroundColor=backgroundColor;
-                element.style.opacity=1;
-            });
-        }
-    });    
-});
-
-
-                const backOpacity = computedStyle.getPropertyPriority("opacity");
-
-  */
