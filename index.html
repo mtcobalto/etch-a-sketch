@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land of the Artists</title>
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Etch-a-sketch (kinda) - Póngase a dibujar mijo</h1>
+    
+
+    <div>
+        <p><strong>Instructions:</strong>Click to start drawing when hovering over the grid,
+            and click again to stop drawing, so not really like an Etch-a-sketch,
+            but similar enough, and you can simulate one if you want. When
+            hovering over a tile it will show the currently selected color.
+        </p>
+        <p><strong>Rainbow mode</strong> : Click the Rainbow mode button to make the color change
+            randomly each time you change tiles.
+        </p>
+        <p><strong>Progressive Darkening:</strong>You start coloring at 10% opacity, and each time
+        you pass through the same tile, its opacity increases by 10%</p>
+        <p><strong>You can also mix Rainbow mode and Progressive Darkening!!</strong></p>
+    </div>
+    <div>
+        <div id="buttons">
+            <button id="grid-size">Cambia el grid size bro </button>
+            <button id="rainbow">Rainbow mode</button>
+    
+            <div>
+                <button class="active" id="single-color">Single color </button>
+                <input type="color" id="colorPicker" value="#000000">
+            </div>
+            <button id="prog-dark">Progressive Darkening</button>
+            <button id="clear-btn">Clear</button>
+        </div>
+        <div id="container">
+        </div>
+    </div>
+</body>
+</html>
